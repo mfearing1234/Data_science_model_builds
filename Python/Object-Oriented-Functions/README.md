@@ -2,7 +2,7 @@
 
 Foundational Python exercises I worked through while building software-engineering skills for data science. They progress from procedural code to fully object-oriented designs with classes, encapsulation, multiple instances, and exception handling.
 
-## Bank system — procedural → object-oriented
+## Bank system: from procedural to object-oriented
 
 A simple banking application rebuilt step by step to show how and why OOP improves the design.
 
@@ -14,7 +14,7 @@ A simple banking application rebuilt step by step to show how and why OOP improv
 | OOP v3 | `BankOOP3_DictionaryOfAccount/` | Looking up accounts by number with a dictionary |
 | OOP v4 | `BankOOP4_InteractiveMenu/` | Interactive command menu |
 | OOP v5 | `BankOOP5_SeparateBankClass/` | A dedicated `Bank` class that manages the accounts |
-| OOP v6 | `BankOOP6_UsingException/`, `BankOOP6_UsingExceptions/` | Custom exceptions for robust error handling |
+| OOP v6 | `BankOOP6_UsingException/`, `BankOOP6_UsingExceptions/` | Custom exceptions for clearer error handling |
 
 `Account.ipynb` and `Bank_Class.ipynb` contain the standalone class definitions.
 

@@ -1,44 +1,46 @@
-# Marketing A/B Test — Did the Ads Drive Conversions?
+# Marketing A/B test: did the ads drive conversions?
 
-Evaluates a marketing experiment in which users were shown either a real **advertisement** (treatment) or a **public service announcement** (control). The goal: determine whether the ad campaign caused a statistically significant increase in conversions, and estimate how many conversions it was responsible for.
+In this experiment, users saw either a real advertisement (treatment) or a public service announcement (control). The analysis asks whether the ads caused a statistically significant increase in conversions, and estimates how many conversions they produced.
 
 ## Data
 
-[Marketing A/B Testing (Kaggle)](https://www.kaggle.com/datasets/faviovaz/marketing-ab-testing) — **588,101 users**:
+The data is the [Marketing A/B Testing dataset](https://www.kaggle.com/datasets/faviovaz/marketing-ab-testing) from Kaggle, with 588,101 users:
 
 | Group | Users |
 |---|---|
 | `ad` (treatment) | 564,577 |
 | `psa` (control) | 23,524 |
 
-Fields include whether the user converted, total ads seen, and the day/hour they saw the most ads. Downloaded automatically via `kagglehub`.
+Each row records whether the user converted, how many ads they saw, and the day and hour they saw the most ads. The notebook downloads the data with `kagglehub`.
 
-## Approach
+## Method
 
-1. **Data quality checks** — cleaned column names; confirmed no nulls, no duplicate rows, and no user in both groups.
-2. **Exposure balance** — compared ads seen per user across groups (means ≈ 24.8 in both) with a **Welch's t-test** to make sure exposure wasn't a confounder.
-3. **Frequentist test** — **Chi-square test of independence** on the conversion contingency table.
-4. **Bayesian test** — **Beta-Binomial** model with uniform priors; 10,000 posterior draws per group to estimate P(ad > PSA).
-5. **Effect size** — 95% confidence interval for the difference in conversion rates and an estimate of conversions attributable to the ads.
+1. Data checks: cleaned column names, and confirmed there are no missing values, no duplicate rows and no repeated user IDs, so no user appears in both groups.
+2. Exposure balance: average ads seen per user is 24.8 in both groups. Similar exposure means a difference in conversion can be credited to the ad content rather than to how many ads people saw. A Welch's t-test compares the two distributions.
+3. Frequentist test: a chi-square test of independence on the 2×2 table of group by conversion.
+4. Bayesian test: a Beta-Binomial model with uniform priors and 10,000 posterior draws per group, to estimate the probability that the ad conversion rate is higher.
+5. Effect size: a 95% confidence interval for the difference in conversion rates, and the number of conversions attributable to the ads.
 
 ## Results
 
 | Metric | Result |
 |---|---|
-| Chi-square p-value | **≈ 2.0 × 10⁻¹³** — reject the null hypothesis |
-| Bayesian P(ad conversion rate > PSA) | **≈ 100%** |
-| 95% CI for conversion-rate lift | **+0.60 to +0.94 percentage points** |
-| Conversions attributable to ads | **≈ 4,343** |
+| Chi-square p-value | 2.0 × 10⁻¹³ |
+| Posterior P(ad rate > PSA rate) | ≈ 1.00 (every one of 10,000 draws) |
+| Conversion rate lift | 0.77 percentage points (95% CI 0.60 to 0.94) |
+| Conversions attributable to ads | ≈ 4,343 |
 
-**Conclusion:** the ad campaign produced a real, statistically significant lift in conversions. Frequentist and Bayesian methods agree.
+The frequentist and Bayesian analyses agree: the campaign produced a real lift in conversions. The confidence interval matters as much as the p-value, because it gives the range of lift to use in a return-on-ad-spend estimate.
 
-## How to run
+## Limitations
+
+- The groups are very unequal (96% ad, 4% control). That is valid, but the control group's rate is estimated much less precisely.
+- The attribution estimate assumes the measured lift applies equally to every user in the ad group.
+- The dataset does not include ad cost, so the analysis stops at incremental conversions rather than return on investment.
+
+## Reproduce
 
 ```bash
 pip install -r ../requirements.txt
 jupyter notebook Marketing_ab_testing.ipynb
 ```
-
-## Skills demonstrated
-
-Experiment design review · hypothesis testing · Chi-square · Welch's t-test · Bayesian inference · confidence intervals · business impact estimation

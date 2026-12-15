@@ -1,38 +1,36 @@
-# Feature Transformations with Ensembles of Trees
+# Feature transformations with tree ensembles
 
-Explores using tree ensembles not just as classifiers, but as **feature transformers**: each sample is mapped to the leaves it lands in across the trees, those leaf indices are one-hot encoded into a high-dimensional sparse representation, and a **Logistic Regression** is trained on top. This is the same idea behind well-known click-through-rate models (e.g., GBDT + LR).
+This study uses tree ensembles as feature transformers rather than as classifiers. Each sample is mapped to the leaf it reaches in every tree, the leaf indices are one-hot encoded into a sparse, high-dimensional representation, and a logistic regression is trained on top. The same idea underlies well-known click-through-rate models that combine gradient-boosted trees with logistic regression.
 
-Adapted from and extending the scikit-learn ensemble documentation example.
+The notebook adapts and extends an example from the scikit-learn ensemble documentation.
 
-## Approach
+## Setup
 
-- **Data:** 80,000-sample synthetic binary classification set (`make_classification`), split into:
-  - a set to train the tree ensembles
-  - a separate set to train the linear models (avoids overfitting from reusing the same data)
-  - a held-out test set
-- **Models compared:**
+The data is a synthetic binary classification set of 80,000 samples (`make_classification`), split three ways:
+
+- one part to train the tree ensembles
+- a separate part to train the logistic regressions, so they are not fit on the same data that shaped the trees
+- a held-out test set
+
+Five models are compared:
 
 | Model | Description |
 |---|---|
-| Random Forest | Standalone ensemble classifier |
-| Gradient Boosting (GBDT) | Standalone boosted ensemble |
-| RT embedding → LR | Unsupervised `RandomTreesEmbedding` + Logistic Regression |
-| RF embedding → LR | Random Forest leaf indices, one-hot encoded + Logistic Regression |
-| GBDT embedding → LR | Gradient Boosting leaf indices, one-hot encoded + Logistic Regression |
+| Random forest | Standalone ensemble classifier |
+| Gradient boosting | Standalone boosted ensemble |
+| Random trees embedding + LR | Unsupervised `RandomTreesEmbedding` feeding a logistic regression |
+| Random forest embedding + LR | One-hot encoded random forest leaf indices feeding a logistic regression |
+| Gradient boosting embedding + LR | One-hot encoded gradient boosting leaf indices feeding a logistic regression |
 
-- **Evaluation:** ROC curves for all five models, plus a zoomed view of the high-performance top-left corner.
+The pipelines use scikit-learn's `Pipeline`, `FunctionTransformer` and `OneHotEncoder`. All five models are evaluated with ROC curves, plus a zoomed view of the top-left corner where they differ most.
 
-## Takeaways
+## Takeaway
 
-Tree-based embeddings let a simple linear model capture non-linear feature interactions that it could not learn from the raw features. The ROC comparison shows how each embedding → LR pipeline performs relative to the standalone ensemble it was built from.
+The tree embeddings let a linear model capture feature interactions it cannot learn from the raw features. The ROC comparison shows how each embedding pipeline performs against the ensemble it was built from.
 
-## How to run
+## Reproduce
 
 ```bash
 pip install -r ../requirements.txt
 jupyter notebook Gradient_Boost_Feature_Transformations_Ensemble_Trees.ipynb
 ```
-
-## Skills demonstrated
-
-Ensemble methods · scikit-learn `Pipeline` and `FunctionTransformer` · one-hot encoding · ROC analysis
