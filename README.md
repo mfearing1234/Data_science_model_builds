@@ -13,7 +13,7 @@ These are applied data science projects in predictive modeling, experimentation,
 
 | Project | Business question | Methods | Result |
 |---|---|---|---|
-| [Credit risk modeling](Credit%20Risk%20Analysis/) | Which loan applicants are likely to default? | Logistic regression, XGBoost, LightGBM, SHAP, Streamlit app | Test AUC rises from 0.847 with the logistic baseline to 0.954 with LightGBM, on 32,581 loans |
+| [Credit risk modeling](Credit%20Risk%20Analysis/) | Which loan applicants are likely to default? | Logistic regression, XGBoost, LightGBM, SHAP, Streamlit app | Test AUC rises from 0.849 with the logistic baseline to 0.954 with cross-validated XGBoost and LightGBM, on 32,581 loans |
 | [Marketing A/B test](AB_testing/) | Did the ad campaign cause more conversions than a PSA control? | Chi-square test, Bayesian Beta-Binomial model, confidence intervals | Conversion rate up 0.77 points (95% CI 0.60 to 0.94); about 4,300 extra conversions across 588,101 users |
 | [Operations optimization](Optimization/) | What production mix, shipping plan and screening schedule maximize profit or minimize cost? | Linear and mixed-integer programming (PuLP, CBC) | $2,230 minimum-cost supply network; $2,700 production plan; $20,993 cinema schedule |
 | [RAG chatbot over CSV data](AI%20Chatbot/) | Can a non-technical user ask questions of a dataset in plain English? | Sentence embeddings, ChromaDB vector search, Qwen 2.5 LLMs, Streamlit | Streaming answers grounded in retrieved rows, with upload and indexing from the UI |
